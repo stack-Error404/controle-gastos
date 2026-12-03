@@ -1,5 +1,5 @@
 
-const APP_VERSION = "4.1.0";
+const APP_VERSION = "4.2.0";
 
 const MONTHS = [
   "janeiro","fevereiro","março","abril","maio","junho",
@@ -28,13 +28,23 @@ const KEYS = {
 const PAYMENT_LABELS={cash:"Dinheiro",pix:"Pix",debit:"Cartão de débito",credit:"Cartão de crédito",crypto:"Criptomoeda",unspecified:"Não informado"};
 
 const PALETTES = {
-  "classic-light": { name: "Clássico (Pergaminho)", dark: false, themeColor: "#241a15" },
-  "classic-dark": { name: "Clássico Noturno", dark: true, themeColor: "#141210" },
-  "red-light": { name: "Branco & Vermelho", dark: false, themeColor: "#c62828" },
-  "red-dark": { name: "Preto & Carmim", dark: true, themeColor: "#141416" },
-  "rose-light": { name: "Branco & Rosé", dark: false, themeColor: "#242223" },
-  "rose-dark": { name: "Preto & Magenta", dark: true, themeColor: "#161214" },
-  "neon": { name: "NEON", dark: true, themeColor: "#050812" }
+  "void":     { name: "Void · Lima",       dark: true,  themeColor: "#050608" },
+  "midnight": { name: "Midnight · Índigo", dark: true,  themeColor: "#070911" },
+  "abyss":    { name: "Abyss · Ciano",     dark: true,  themeColor: "#04090b" },
+  "graphite": { name: "Graphite · Mono",   dark: true,  themeColor: "#09090a" },
+  "paper":    { name: "Paper · Azul",      dark: false, themeColor: "#f4f5f7" },
+  "bone":     { name: "Bone · Âmbar",      dark: false, themeColor: "#f3f0e9" }
+};
+
+/* Compatibilidade com temas das versões anteriores */
+const LEGACY_PALETTES = {
+  "classic-light": "paper",
+  "classic-dark": "void",
+  "red-light": "paper",
+  "red-dark": "graphite",
+  "rose-light": "bone",
+  "rose-dark": "midnight",
+  "neon": "void"
 };
 
 let categories = [];
@@ -848,7 +858,7 @@ function renderDonut(){
     return;
   }
 
-  const palette = ["#2f6f4e","#a6342a","#b8933f","#6b5f4f","#7b624a","#58705c","#8c4e46","#9a7a3d"];
+  const palette = ["#7b8cff","#3df2d0","#c9ff4a","#ff9a62","#ff6b8a","#b9a7ff","#5aa8ff","#9aa4b2"];
   let cursor = 0;
   const stops = [];
   rows.forEach(([name,value],idx)=>{
@@ -1010,7 +1020,7 @@ function openEntryModal(entry=null,defaultDate=null){
     $("deleteEntryBtn").hidden = false;
   }else{
     $("entryModalTitle").textContent = "Novo lançamento";
-    if($("entrySubmitBtn")) $("entrySubmitBtn").textContent = "Carimbar lançamento";
+    if($("entrySubmitBtn")) $("entrySubmitBtn").textContent = "Salvar lançamento";
     $("entryForm").reset();
     $("entryId").value = "";
     if($("entryPaid")) $("entryPaid").checked = true;
@@ -1582,10 +1592,17 @@ renderLastBackup();
 updatePwaStatus();
 
 
-/* Paletas de Cores & Temas */
+/* Temas */
 function setPalette(paletteId, notify = true){
-  if(!PALETTES[paletteId]) paletteId = "classic-light";
+  paletteId = LEGACY_PALETTES[paletteId] || paletteId;
+  if(!PALETTES[paletteId]) paletteId = "void";
   document.body.classList.remove(
+    "theme-void",
+    "theme-midnight",
+    "theme-abyss",
+    "theme-graphite",
+    "theme-paper",
+    "theme-bone",
     "theme-classic-light",
     "theme-classic-dark",
     "theme-red-light",
@@ -1607,10 +1624,10 @@ function setPalette(paletteId, notify = true){
     card.classList.toggle("active", card.dataset.palette === paletteId);
   });
   const label = $("activePaletteLabel");
-  if(label) label.textContent = `Paleta ativa: ${PALETTES[paletteId].name}`;
+  if(label) label.textContent = `Tema ativo: ${PALETTES[paletteId].name}`;
 
   if(notify){
-    showToast(`Paleta "${PALETTES[paletteId].name}" aplicada.`);
+    showToast(`Tema "${PALETTES[paletteId].name}" aplicado.`);
   }
 }
 
@@ -1619,7 +1636,8 @@ function openPaletteModal(){
   if(!modal) return;
   modal.hidden = false;
   document.body.classList.add("modal-open");
-  const current = localStorage.getItem(KEYS.palette) || (document.body.classList.contains("dark") ? "classic-dark" : "classic-light");
+  const stored = localStorage.getItem(KEYS.palette);
+  const current = LEGACY_PALETTES[stored] || stored || (document.body.classList.contains("dark") ? "void" : "paper");
   document.querySelectorAll(".palette-card").forEach(card=>{
     card.classList.toggle("active", card.dataset.palette === current);
   });
@@ -1645,7 +1663,7 @@ function toggleEntryPaid(entryId, e = null){
   renderTransactions();
 
   if(entry.paid){
-    showToast("✓ Lançamento carimbado como PAGO.");
+    showToast("✓ Lançamento marcado como PAGO.");
   }else{
     showToast("⏳ Lançamento marcado como A PAGAR.");
   }
@@ -1890,8 +1908,8 @@ if(isValidMonthKey(storedMonth) && availableMonthKeys().includes(storedMonth)){
   currentDate = dateFromMonthKey(todayISO().slice(0,7));
 }
 
-// Carrega paleta de cores
-const savedPalette = localStorage.getItem(KEYS.palette) || (localStorage.getItem(KEYS.theme)==="dark" ? "classic-dark" : "classic-light");
+// Carrega o tema salvo (com migração dos temas antigos)
+const savedPalette = localStorage.getItem(KEYS.palette) || (localStorage.getItem(KEYS.theme)==="light" ? "paper" : "void");
 setPalette(savedPalette, false);
 
 $("palettePickerBtn")?.addEventListener("click", openPaletteModal);

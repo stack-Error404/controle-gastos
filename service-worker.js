@@ -1,4 +1,4 @@
-const CACHE = "livro-caixa-v4.1.0-r2";
+const CACHE = "livro-caixa-v4.2.0-r1";
 const APP_SHELL = [
   "./",
   "./index.html",

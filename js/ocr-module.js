@@ -537,7 +537,7 @@
     if (value > 0) {
       toast(`Comprovante lido! R$ ${value.toFixed(2).replace('.', ',')} identificado.`);
     } else {
-      toast('Texto reconhecido. Confira os campos antes de carimbar o lançamento.');
+      toast('Texto reconhecido. Confira os campos antes de salvar o lançamento.');
     }
   };
 
@@ -729,11 +729,11 @@
     const title = document.getElementById('ocrTipsTitle');
 
     if (action === 'camera') {
-      if (icon) icon.textContent = '📷';
+      if (icon) icon.textContent = '◉';
       if (label) label.textContent = 'Abrir Câmera';
       if (title) title.textContent = 'Dicas para tirar a foto';
     } else {
-      if (icon) icon.textContent = '📁';
+      if (icon) icon.textContent = '⇧';
       if (label) label.textContent = 'Selecionar Arquivo';
       if (title) title.textContent = 'Dicas para envio de arquivo';
     }

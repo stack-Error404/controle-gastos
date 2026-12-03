@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#241a15">
+  <meta name="theme-color" content="#050608">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Livro Caixa">
@@ -12,6 +12,9 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="icon" href="assets/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -24,8 +27,13 @@
         <span class="brand-rule" aria-hidden="true"></span>
       </div>
 
-      <button class="icon-button theme-toggle" id="palettePickerBtn" type="button" aria-label="Escolher paleta de cores e tema">
-        <span class="theme-icon palette-icon" aria-hidden="true">🎨</span>
+      <button class="icon-button theme-toggle" id="palettePickerBtn" type="button" aria-label="Escolher tema">
+        <span class="theme-icon palette-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <circle cx="12" cy="12" r="8.5"></circle>
+            <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"></path>
+          </svg>
+        </span>
       </button>
     </header>
 
@@ -152,17 +160,17 @@
           </button>
 
           <button class="secondary-paper-button action-btn-camera" type="button" id="homeCameraBtn" data-ocr-camera>
-            <span>📷</span>
+            <span>◉</span>
             Capturar comprovante (Câmera)
           </button>
 
           <button class="secondary-paper-button action-btn-upload" type="button" id="homeUploadBtn" data-ocr-upload>
-            <span>📁</span>
+            <span>⇧</span>
             Enviar da memória / Galeria (PNG, JPG, PDF)
           </button>
         </div>
 
-        <div class="paper-footer-note">Livro Caixa · Versão 4.1.0</div>
+        <div class="paper-footer-note">Livro Caixa · Versão 4.2.0</div>
 
       </section>
 
@@ -213,7 +221,7 @@
 
         <div class="search-box">
           <span>⌕</span>
-          <input id="searchInput" type="search" placeholder="Pesquisar descrição, categoria ou observação">
+          <input id="searchInput" type="search" placeholder="Buscar descrição ou categoria">
           <button id="clearSearchBtn" type="button" aria-label="Limpar pesquisa" hidden>×</button>
         </div>
 
@@ -391,11 +399,11 @@
           <div class="section-title-row">
             <div>
               <span class="eyebrow">Aparência</span>
-              <h3>Paleta de cores e temas</h3>
+              <h3>Tema da interface</h3>
             </div>
             <button class="text-action" id="settingsPaletteBtn" type="button">escolher</button>
           </div>
-          <p class="micro-note" id="activePaletteLabel">Paleta ativa: Clássico (Pergaminho)</p>
+          <p class="micro-note" id="activePaletteLabel">Tema ativo: Void · Lima</p>
         </section>
 
         <section class="settings-section">
@@ -512,7 +520,7 @@
 
         <section class="settings-section about-section">
           <span class="eyebrow">Sobre</span>
-          <h3>Livro Caixa · Versão 4.1.0</h3>
+          <h3>Livro Caixa · Versão 4.2.0</h3>
 
           <p>Controle financeiro pessoal com armazenamento local, funcionamento offline e sem necessidade de conta.</p>
         </section>
@@ -613,10 +621,10 @@
           <span class="ocr-section-label">Ler comprovante / nota fiscal:</span>
           <div class="modal-ocr-buttons">
             <button type="button" class="secondary-paper-button modal-ocr-btn" id="modalCameraBtn" data-ocr-camera>
-              <span>📷</span> Câmera
+              <span>◉</span> Câmera
             </button>
             <button type="button" class="secondary-paper-button modal-ocr-btn" id="modalUploadBtn" data-ocr-upload>
-              <span>📁</span> Galeria / PDF
+              <span>⇧</span> Galeria / PDF
             </button>
           </div>
         </div>
@@ -628,7 +636,7 @@
 
         <div class="modal-actions">
           <button class="danger-text-button" type="button" id="deleteEntryBtn" hidden>Excluir</button>
-          <button class="primary-paper-button compact" type="submit" id="entrySubmitBtn">Carimbar lançamento</button>
+          <button class="primary-paper-button compact" type="submit" id="entrySubmitBtn">Salvar lançamento</button>
         </div>
       </form>
     </section>
@@ -674,96 +682,85 @@
   </div>
 
 
-  <!-- MODAL PALETA DE CORES -->
+  <!-- MODAL DE TEMAS -->
   <div class="modal-backdrop" id="paletteModal" hidden>
     <section class="paper-modal palette-modal" role="dialog" aria-modal="true" aria-labelledby="paletteModalTitle">
       <button type="button" class="modal-close" data-close-palette aria-label="Fechar">×</button>
       <div class="modal-heading">
-        <span class="eyebrow">Personalização visual</span>
-        <h2 id="paletteModalTitle">Paletas de Cores</h2>
+        <span class="eyebrow">Aparência</span>
+        <h2 id="paletteModalTitle">Temas</h2>
       </div>
+      <p class="palette-intro">Interfaces limpas, contraste alto e acentos de cor. A escolha fica salva neste aparelho.</p>
 
       <div class="palette-grid">
-        <button type="button" class="palette-card" data-palette="classic-light">
-          <div class="palette-swatch swatch-classic-light">
+        <button type="button" class="palette-card" data-palette="void">
+          <div class="palette-swatch swatch-void">
             <span>Aa</span>
-            <span class="swatch-accent"></span>
+            <span class="swatch-dots"><i class="swatch-accent"></i><i class="swatch-alt"></i></span>
           </div>
           <div class="palette-info">
-            <strong>Clássico (Pergaminho)</strong>
-            <small>Papel antigo e verde couro</small>
+            <strong>Void · Lima</strong>
+            <small>Preto profundo e lima elétrica</small>
           </div>
           <span class="palette-check">✓</span>
         </button>
 
-        <button type="button" class="palette-card" data-palette="classic-dark">
-          <div class="palette-swatch swatch-classic-dark">
+        <button type="button" class="palette-card" data-palette="midnight">
+          <div class="palette-swatch swatch-midnight">
             <span>Aa</span>
-            <span class="swatch-accent"></span>
+            <span class="swatch-dots"><i class="swatch-accent"></i><i class="swatch-alt"></i></span>
           </div>
           <div class="palette-info">
-            <strong>Clássico Noturno</strong>
-            <small>Couro escuro e dourado</small>
+            <strong>Midnight · Índigo</strong>
+            <small>Azul noturno e lavanda suave</small>
           </div>
           <span class="palette-check">✓</span>
         </button>
 
-        <button type="button" class="palette-card" data-palette="red-light">
-          <div class="palette-swatch swatch-red-light">
+        <button type="button" class="palette-card" data-palette="abyss">
+          <div class="palette-swatch swatch-abyss">
             <span>Aa</span>
-            <span class="swatch-accent"></span>
+            <span class="swatch-dots"><i class="swatch-accent"></i><i class="swatch-alt"></i></span>
           </div>
           <div class="palette-info">
-            <strong>Branco & Vermelho</strong>
-            <small>Fundo branco e ações vermelhas</small>
+            <strong>Abyss · Ciano</strong>
+            <small>Verde-água profundo e ciano</small>
           </div>
           <span class="palette-check">✓</span>
         </button>
 
-        <button type="button" class="palette-card" data-palette="red-dark">
-          <div class="palette-swatch swatch-red-dark">
+        <button type="button" class="palette-card" data-palette="graphite">
+          <div class="palette-swatch swatch-graphite">
             <span>Aa</span>
-            <span class="swatch-accent"></span>
+            <span class="swatch-dots"><i class="swatch-accent"></i><i class="swatch-alt"></i></span>
           </div>
           <div class="palette-info">
-            <strong>Preto & Carmim</strong>
-            <small>Fundo preto e ações vermelhas</small>
+            <strong>Graphite · Mono</strong>
+            <small>Cinza técnico e branco puro</small>
           </div>
           <span class="palette-check">✓</span>
         </button>
 
-        <button type="button" class="palette-card" data-palette="rose-light">
-          <div class="palette-swatch swatch-rose-light">
+        <button type="button" class="palette-card" data-palette="paper">
+          <div class="palette-swatch swatch-paper">
             <span>Aa</span>
-            <span class="swatch-accent"></span>
+            <span class="swatch-dots"><i class="swatch-accent"></i><i class="swatch-alt"></i></span>
           </div>
           <div class="palette-info">
-            <strong>Branco & Rosé</strong>
-            <small>Fundo claro, rosa e ações pretas</small>
+            <strong>Paper · Azul</strong>
+            <small>Branco limpo e azul elétrico</small>
           </div>
           <span class="palette-check">✓</span>
         </button>
 
-        <button type="button" class="palette-card" data-palette="rose-dark">
-          <div class="palette-swatch swatch-rose-dark">
+        <button type="button" class="palette-card" data-palette="bone">
+          <div class="palette-swatch swatch-bone">
             <span>Aa</span>
-            <span class="swatch-accent"></span>
+            <span class="swatch-dots"><i class="swatch-accent"></i><i class="swatch-alt"></i></span>
           </div>
           <div class="palette-info">
-            <strong>Preto & Magenta</strong>
-            <small>Fundo preto, rosa e destaques</small>
-          </div>
-          <span class="palette-check">✓</span>
-        </button>
-
-        <button type="button" class="palette-card" data-palette="neon">
-          <div class="palette-swatch swatch-neon">
-            <span>Aa</span>
-            <span class="swatch-accent"></span>
-          </div>
-          <div class="palette-info">
-            <strong>NEON</strong>
-            <small>Escuro, elétrico e futurista</small>
+            <strong>Bone · Âmbar</strong>
+            <small>Marfim quente e âmbar</small>
           </div>
           <span class="palette-check">✓</span>
         </button>
@@ -801,7 +798,7 @@
         
         <div class="ocr-tips-grid">
           <div class="ocr-tip-item">
-            <span class="ocr-tip-icon">💡</span>
+            <span class="ocr-tip-icon">01</span>
             <div>
               <strong>Boa iluminação</strong>
               <small>Evite sombras fortes, pouca luz ou reflexos sobre o papel.</small>
@@ -809,7 +806,7 @@
           </div>
 
           <div class="ocr-tip-item">
-            <span class="ocr-tip-icon">📐</span>
+            <span class="ocr-tip-icon">02</span>
             <div>
               <strong>Enquadramento e Foco</strong>
               <small>Mantenha o comprovante plano, reto e certifique-se de que a foto não está tremida.</small>
@@ -817,7 +814,7 @@
           </div>
 
           <div class="ocr-tip-item">
-            <span class="ocr-tip-icon">🔍</span>
+            <span class="ocr-tip-icon">03</span>
             <div>
               <strong>Dados e Valores Legíveis</strong>
               <small>Certifique-se de que o Total (R$), a data e o nome do local apareçam na imagem.</small>
@@ -825,7 +822,7 @@
           </div>
 
           <div class="ocr-tip-item">
-            <span class="ocr-tip-icon">📄</span>
+            <span class="ocr-tip-icon">04</span>
             <div>
               <strong>Formatos aceitos</strong>
               <small>Fotos (PNG, JPG, WEBP) e arquivos digitais em PDF (Pix, boletos e DANFE).</small>
@@ -837,7 +834,7 @@
       <div class="modal-actions ocr-tips-actions">
         <button type="button" class="secondary-paper-button compact" id="cancelOcrTipsBtn">Cancelar</button>
         <button type="button" class="primary-paper-button compact" id="proceedOcrTipsBtn">
-          <span id="proceedOcrIcon">📷</span>
+          <span id="proceedOcrIcon">◉</span>
           <span id="proceedOcrLabel">Prosseguir</span>
         </button>
       </div>

@@ -1,4 +1,4 @@
-# Livro Caixa — V4.1.0
+# Livro Caixa — V4.2.0
 
 Aplicativo web/PWA de controle financeiro pessoal.
 
@@ -9,9 +9,9 @@ Aplicativo web/PWA de controle financeiro pessoal.
 - calendário;
 - categorias personalizáveis;
 - edição e exclusão de lançamentos;
-- carimbo visual de status **PAGO** / **A PAGAR**;
+- selo visual de status **PAGO** / **A PAGAR**;
 - gestos de arrastar para o lado estilo Gmail (Swipe para Editar ou Excluir);
-- seletor de paletas de cores e temas visuais (7 temas completos);
+- seletor de temas minimalistas futuristas (6 temas completos);
 - seleção múltipla para exclusão em lote no livro de lançamentos;
 - pesquisa e filtros avançados (incluindo filtro por situação pago/pendente);
 - comparativo mensal;
@@ -39,13 +39,21 @@ Página institucional: <https://stack-error404.github.io/controle-gastos/docs/>
 Aplicativo: <https://stack-error404.github.io/controle-gastos/>
 
 ## Atualização
-O service worker usa um cache versionado (`livro-caixa-v4.1.0-r2`). Ao publicar uma atualização futura, incremente o sufixo `-rN` em `service-worker.js` e envie os arquivos para a branch `main`. Ao abrir o aplicativo, ele consulta automaticamente o service worker publicado; se houver uma versão nova, ativa o cache novo, remove o antigo e recarrega a tela. O app informa a verificação e confirma quando foi atualizado. O app continua funcionando offline com a última versão armazenada quando não houver conexão.
+O service worker usa um cache versionado (`livro-caixa-v4.2.0-r1`). Ao publicar uma atualização futura, incremente o sufixo `-rN` em `service-worker.js` e envie os arquivos para a branch `main`. Ao abrir o aplicativo, ele consulta automaticamente o service worker publicado; se houver uma versão nova, ativa o cache novo, remove o antigo e recarrega a tela. O app informa a verificação e confirma quando foi atualizado. O app continua funcionando offline com a última versão armazenada quando não houver conexão.
+
+## Novidades 4.2.0
+- nova identidade visual minimalista e futurista, sem fundo de papel ou textura;
+- tipografia técnica com **Space Grotesk** e **JetBrains Mono**;
+- **6 temas** por tokens de cor: *Void · Lima*, *Midnight · Índigo*, *Abyss · Ciano*, *Graphite · Mono*, *Paper · Azul* e *Bone · Âmbar*;
+- cartões de resumo, listas, calendário, gráficos, filtros e modais redesenhados;
+- migração automática de quem já usava os temas antigos (a preferência é preservada em um tema equivalente);
+- rodapé, manifesto, página institucional e versão atualizados para `4.2.0`;
 
 ## Novidades 4.1.0
 - novo tema **NEON**, com fundo escuro, ciano elétrico, verde-limão e magenta;
 - feedback visual durante a verificação e atualização do aplicativo;
 - versão exibida no app e nos backups centralizada em `4.1.0`;
-- **Carimbo "PAGO" e "A PAGAR"**: identificação visual no estilo clássico com toque direto para alternar a liquidação de qualquer conta;
+- **Selo "PAGO" e "A PAGAR"**: identificação visual com toque direto para alternar a liquidação de qualquer conta;
 - **Filtro por Situação**: novo filtro no Livro de Lançamentos para listar apenas contas pagas ou pendentes a pagar;
 - **Gestos de Swipe (estilo Gmail)**: arraste qualquer lançamento para a direita para **Editar** ou para a esquerda para **Apagar** rapidamente;
 - **7 Paletas de Cores Personalizadas**:

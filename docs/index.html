@@ -1,36 +1,270 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050812">
-  <meta name="description" content="Livro Caixa: controle financeiro pessoal, offline, privado e com tema NEON.">
-  <title>Livro Caixa — Controle financeiro pessoal</title>
-  <style>
-    :root{color-scheme:dark;--bg:#050812;--panel:#0d1424;--panel2:#111d31;--line:#28415f;--text:#ecfbff;--muted:#91b3c5;--cyan:#00f5d4;--lime:#b8ff00;--pink:#ff3b81;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:320px;color:var(--text);background:var(--bg)}body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.32;background:radial-gradient(circle at 75% 10%,#12374a 0,transparent 32%),linear-gradient(transparent 96%,#10253a 100%);background-size:auto,100% 5px}a{color:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}.wrap{width:min(1120px,calc(100% - 48px));margin-inline:auto;position:relative}header{border-bottom:1px solid var(--line)}.topbar{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font:800 1rem ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.02em;text-decoration:none;color:var(--cyan)}.brand span{color:var(--pink)}nav{display:flex;gap:clamp(14px,3vw,30px);align-items:center}nav a{font-size:.9rem;font-weight:650;text-decoration:none;color:var(--muted)}nav a:hover{color:var(--cyan)}
-    .hero{padding:clamp(58px,9vw,118px) 0 100px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:clamp(32px,6vw,78px)}.eyebrow{color:var(--cyan);font:700 .78rem ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase}h1{font-size:clamp(2.6rem,6vw,5rem);line-height:1.04;letter-spacing:-.06em;margin:20px 0 24px;max-width:680px}h1 em{display:block;color:var(--pink);font-style:normal}.lead{color:var(--muted);font-size:clamp(1.05rem,1.8vw,1.25rem);line-height:1.62;max-width:590px;margin:0 0 28px}.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.btn{border:1px solid var(--line);border-radius:9px;padding:13px 18px;text-decoration:none;font-weight:750;font-size:.9rem}.btn-primary{color:#031016;background:var(--cyan);border-color:var(--cyan)}.btn-primary:hover{background:#70ffe9}.btn-secondary:hover{color:var(--cyan);border-color:var(--cyan)}
-    .console{border:1px solid var(--cyan);background:#02050b;border-radius:12px;box-shadow:0 0 0 5px #09252d,0 22px 80px #000a;overflow:hidden;transform:rotate(1deg)}.console-head{display:flex;gap:7px;align-items:center;height:36px;padding:0 14px;border-bottom:1px solid #164554;background:#07141b}.dot{width:8px;height:8px;border-radius:50%;background:#315464}.dot:first-child{background:var(--pink)}.console-head small{margin-left:auto;color:#75a7b9;font:600 .65rem ui-monospace,SFMono-Regular,Consolas,monospace}.console-body{padding:22px clamp(17px,2vw,30px) 28px;color:var(--cyan);font:600 clamp(.75rem,1.2vw,.91rem)/1.8 ui-monospace,SFMono-Regular,Consolas,monospace}.console-title{color:var(--pink);font-weight:800;text-align:center;line-height:1.45;margin-bottom:15px;border-bottom:1px solid var(--cyan);padding-bottom:13px}.console-row{display:flex;gap:16px}.console-row b{width:13px;color:var(--pink)}.console-foot{border-top:1px solid #164554;margin-top:15px;padding-top:11px;color:#a9e9df;font-size:.76rem}
-    .section{padding:88px 0;border-top:1px solid var(--line)}.section-top{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px}h2{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.045em;line-height:1.08;margin:12px 0 0}.section-top p{max-width:430px;color:var(--muted);line-height:1.6;margin:0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:13px;padding:28px;min-height:205px}.card .index{color:var(--pink);font:700 .8rem ui-monospace,SFMono-Regular,Consolas,monospace}.card h3{font-size:1.3rem;letter-spacing:-.02em;margin:30px 0 9px}.card p{color:var(--muted);line-height:1.55;margin:0}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:steps}.step{border-top:1px solid var(--cyan);padding-top:18px}.step::before{counter-increment:steps;content:"0" counter(steps);color:var(--pink);font:700 .9rem ui-monospace,SFMono-Regular,Consolas,monospace}.step h3{font-size:1.14rem;margin:16px 0 8px}.step p{color:var(--muted);line-height:1.6;margin:0}.step code{color:var(--cyan);font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.notice{margin-top:20px;padding:15px 17px;border-left:2px solid var(--lime);background:rgba(184,255,0,.06);color:var(--muted);line-height:1.55}.notice strong{color:var(--lime)}footer{border-top:1px solid var(--line);padding:30px 0 45px}.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;color:var(--muted);font-size:.9rem}.foot strong{color:var(--cyan);font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.foot a:hover{color:var(--cyan)}
-    @media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:62px}.console{max-width:560px;transform:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.wrap{width:min(100% - 30px,1120px)}.topbar{min-height:67px}.brand{font-size:.78rem}nav a{font-size:.8rem}nav a:first-child{display:none}.hero{padding-top:49px}.section{padding:64px 0}.section-top{display:block}.section-top p{margin-top:16px}.grid,.steps{grid-template-columns:1fr}.card{min-height:auto}.card h3{margin-top:17px}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050608">
+<meta name="description" content="Livro Caixa: controle financeiro pessoal, offline, privado e com temas minimalistas futuristas.">
+<title>Livro Caixa — Controle financeiro pessoal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#050608;
+    --surface:#0a0c10;
+    --surface-2:#0e1117;
+    --line:rgba(255,255,255,0.08);
+    --line-strong:rgba(255,255,255,0.16);
+    --text:#f3f6f8;
+    --muted:#8b94a3;
+    --accent:#c9ff4a;
+    --accent-2:#7b8cff;
+    --cyan:#3df2d0;
+    --pink:#ff6b8a;
+    --amber:#ffb454;
+    --font-sans:"Space Grotesk", system-ui, -apple-system, sans-serif;
+    --font-mono:"JetBrains Mono", monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;min-width:320px;color:var(--text);background:var(--bg);font-family:var(--font-sans)}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+  .wrap{width:min(1120px,calc(100% - 48px));margin-inline:auto;position:relative}
+  header{border-bottom:1px solid var(--line);background:rgba(5,6,8,0.85);position:sticky;top:0;z-index:50;backdrop-filter:blur(8px)}
+  .topbar{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .brand{font-family:var(--font-mono);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+  .brand span{color:var(--muted)}
+  nav{display:flex;gap:clamp(16px,3vw,32px);align-items:center}
+  nav a{font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);transition:color .15s ease}
+  nav a:hover{color:var(--accent)}
+
+  .hero{padding:clamp(56px,8vw,100px) 0 80px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:clamp(32px,6vw,72px)}
+  .eyebrow{color:var(--accent);font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+  h1{font-size:clamp(2.5rem,5.5vw,4.6rem);line-height:1.05;letter-spacing:-.04em;margin:16px 0 20px;max-width:640px;font-weight:700}
+  h1 em{display:block;color:var(--cyan);font-style:normal}
+  .lead{color:var(--muted);font-size:clamp(1rem,1.7vw,1.18rem);line-height:1.6;max-width:560px;margin:0 0 28px}
+  .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  .btn{border:1px solid var(--line-strong);border-radius:8px;padding:12px 20px;font-family:var(--font-mono);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;transition:all .15s ease}
+  .btn-primary{color:#050608;background:var(--accent);border-color:var(--accent)}
+  .btn-primary:hover{background:#d8ff61}
+  .btn-secondary:hover{color:var(--accent);border-color:var(--accent);background:var(--surface-2)}
+
+  .console{border:1px solid var(--line-strong);background:var(--surface);border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden}
+  .console-head{display:flex;gap:6px;align-items:center;height:38px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--line-strong)}
+  .dot:first-child{background:var(--pink)}
+  .dot:nth-child(2){background:var(--amber)}
+  .dot:nth-child(3){background:var(--accent)}
+  .console-head small{margin-left:auto;color:var(--muted);font-family:var(--font-mono);font-size:11px}
+  .console-body{padding:24px 20px;color:var(--accent);font-family:var(--font-mono);font-size:12px;line-height:1.8}
+  .console-title{color:var(--cyan);font-weight:600;text-align:center;line-height:1.4;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:14px;letter-spacing:.06em}
+  .console-row{display:flex;gap:16px;color:var(--text)}
+  .console-row b{width:18px;color:var(--muted)}
+  .console-foot{border-top:1px solid var(--line);margin-top:18px;padding-top:12px;color:var(--muted);font-size:11px;letter-spacing:.02em}
+
+  .section{padding:80px 0;border-top:1px solid var(--line)}
+  .section-top{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px}
+  h2{font-size:clamp(1.8rem,3.5vw,2.8rem);letter-spacing:-.03em;line-height:1.1;margin:8px 0 0;font-weight:700}
+  .section-top p{max-width:420px;color:var(--muted);line-height:1.55;margin:0;font-size:15px}
+
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:26px;min-height:190px;transition:border-color .18s ease}
+  .card:hover{border-color:var(--line-strong)}
+  .card .index{color:var(--accent);font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.08em}
+  .card h3{font-size:1.15rem;letter-spacing:-.02em;margin:24px 0 8px;font-weight:600}
+  .card p{color:var(--muted);line-height:1.55;margin:0;font-size:14px}
+
+  .themes-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .theme-showcase{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px}
+  .theme-showcase-bar{height:36px;border-radius:6px;display:flex;align-items:center;padding:0 12px;font-family:var(--font-mono);font-size:11px;font-weight:500;gap:8px}
+  .theme-showcase h4{margin:4px 0 2px;font-family:var(--font-mono);font-size:12px;font-weight:600}
+  .theme-showcase p{margin:0;font-size:12px;color:var(--muted)}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .step{border-top:1px solid var(--accent);padding-top:16px}
+  .step::before{content:"0" counter(step);counter-increment:step;color:var(--pink);font-family:var(--font-mono);font-size:12px;font-weight:600}
+  .steps{counter-reset:step}
+  .step h3{font-size:1.1rem;margin:14px 0 6px;font-weight:600}
+  .step p{color:var(--muted);line-height:1.55;margin:0;font-size:14px}
+  .step code{color:var(--accent);font-family:var(--font-mono);font-size:12px}
+
+  .notice{margin-top:20px;padding:14px 16px;border-left:2px solid var(--accent);background:rgba(201,255,74,.05);color:var(--muted);line-height:1.55;font-size:14px;border-radius:0 8px 8px 0}
+  .notice strong{color:var(--accent);font-family:var(--font-mono);font-weight:600}
+
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;background:var(--surface)}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;color:var(--muted);font-size:13px}
+  .foot strong{color:var(--accent);font-family:var(--font-mono);font-weight:600}
+  .foot a:hover{color:var(--accent)}
+
+  @media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:48px}.grid,.themes-grid,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:580px){.wrap{width:min(100% - 28px,1120px)}.grid,.themes-grid,.steps{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-  <header><div class="wrap topbar"><a class="brand" href="#inicio">LIVRO CAIXA <span>//</span> ERROR404</a><nav aria-label="Navegação principal"><a href="#recursos">Recursos</a><a href="#como-usar">Como usar</a><a href="https://github.com/stack-Error404/controle-gastos">GitHub ↗</a></nav></div></header>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="#inicio">LIVRO CAIXA <span>// v4.2.0</span></a>
+      <nav aria-label="Navegação principal">
+        <a href="#recursos">Recursos</a>
+        <a href="#temas">Temas</a>
+        <a href="#como-usar">Como usar</a>
+        <a href="https://github.com/stack-Error404/controle-gastos" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
   <main id="inicio">
     <section class="wrap hero" aria-labelledby="hero-title">
       <div>
-        <div class="eyebrow">PWA · privado · offline · v4.1.0</div>
+        <div class="eyebrow">PWA · Privado · Offline · v4.2.0</div>
         <h1 id="hero-title">Seu dinheiro.<em>Seu controle.</em></h1>
-        <p class="lead">Organize proventos, despesas, cartões e recorrências em um livro-caixa pessoal que funciona direto no celular, sem conta e sem servidor de dados.</p>
-        <div class="links"><a class="btn btn-primary" href="../index.html">Abrir o aplicativo ↗</a><a class="btn btn-secondary" href="https://github.com/stack-Error404/controle-gastos">Ver código no GitHub ↗</a></div>
-        <div class="notice"><strong>Atualização automática:</strong> ao abrir o app online, ele verifica a versão mais recente, atualiza o cache e recarrega a interface. Sem conexão, continua usando a última versão offline.</div>
+        <p class="lead">Organize proventos, despesas, cartões e recorrências em um livro-caixa pessoal minimalista, direto no navegador, sem conta e sem servidor de dados.</p>
+        <div class="links">
+          <a class="btn btn-primary" href="../index.html">Abrir o aplicativo ↗</a>
+          <a class="btn btn-secondary" href="https://github.com/stack-Error404/controle-gastos" target="_blank" rel="noreferrer">Repositório no GitHub</a>
+        </div>
+        <div class="notice">
+          <strong>Atualização automática:</strong> ao abrir o app online, o service worker verifica a versão mais recente, atualiza o cache e recarrega a interface. Offline, continua operando com a última versão gravada.
+        </div>
       </div>
-      <div class="console" aria-label="Prévia do Livro Caixa"><div class="console-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><small>livro-caixa — v4.1.0</small></div><div class="console-body"><div class="console-title">LIVRO CAIXA<br>[ TEMA NEON ]</div><div class="console-row"><b>01</b><span>Saldo mensal</span></div><div class="console-row"><b>02</b><span>Proventos e despesas</span></div><div class="console-row"><b>03</b><span>Cartões e recorrências</span></div><div class="console-row"><b>04</b><span>Gráficos e relatórios</span></div><div class="console-row"><b>05</b><span>Backup e importação</span></div><div class="console-foot">dados locais · sincronização por backup</div></div></div>
+      <div class="console" aria-label="Prévia do Livro Caixa">
+        <div class="console-head">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <small>livro-caixa — v4.2.0</small>
+        </div>
+        <div class="console-body">
+          <div class="console-title">[ LIVRO CAIXA · TEMA VOID ]</div>
+          <div class="console-row"><b>01</b><span>Saldo mensal e resumo</span></div>
+          <div class="console-row"><b>02</b><span>Proventos e despesas</span></div>
+          <div class="console-row"><b>03</b><span>Cartões e recorrências</span></div>
+          <div class="console-row"><b>04</b><span>Gráficos e estatísticas</span></div>
+          <div class="console-row"><b>05</b><span>Backup JSON & OCR</span></div>
+          <div class="console-foot">armazenamento local · zero telemetria</div>
+        </div>
+      </div>
     </section>
-    <section class="section" id="recursos" aria-labelledby="features-title"><div class="wrap"><div class="section-top"><div><div class="eyebrow">Recursos</div><h2 id="features-title">Tudo no seu ritmo.</h2></div><p>Uma visão simples para registrar o dia a dia e enxergar o mês com mais clareza.</p></div><div class="grid"><article class="card"><span class="index">01 / LANÇAMENTOS</span><h3>Livro-caixa completo</h3><p>Registre entradas, despesas, situações pagas ou pendentes e organize por categoria.</p></article><article class="card"><span class="index">02 / PLANEJAMENTO</span><h3>Cartões e recorrências</h3><p>Controle limites, fechamentos, vencimentos, lançamentos futuros e contas fixas.</p></article><article class="card"><span class="index">03 / VISÃO</span><h3>Gráficos e relatórios</h3><p>Compare meses, acompanhe orçamento, calendário, estatísticas e exportações.</p></article><article class="card"><span class="index">04 / PRIVACIDADE</span><h3>Seus dados no aparelho</h3><p>O aplicativo usa armazenamento local e não exige conta ou servidor para funcionar.</p></article><article class="card"><span class="index">05 / PERSONALIZAÇÃO</span><h3>7 temas visuais</h3><p>Escolha entre estilos clássicos, vermelho, rosé e o novo tema NEON futurista.</p></article><article class="card"><span class="index">06 / OCR</span><h3>Leitura de comprovantes</h3><p>Use a câmera ou arquivos de imagem e PDF para preencher lançamentos automaticamente.</p></article></div></div></section>
-    <section class="section" id="como-usar" aria-labelledby="how-title"><div class="wrap"><div class="section-top"><div><div class="eyebrow">Comece em minutos</div><h2 id="how-title">Abra. Registre. Acompanhe.</h2></div><p>O app pode ser aberto no navegador e instalado na tela inicial do celular como PWA.</p></div><div class="steps"><div class="step"><h3>Abra o app</h3><p>Use o botão acima ou acesse <code>stack-error404.github.io/controle-gastos</code>.</p></div><div class="step"><h3>Instale no celular</h3><p>No menu do navegador, escolha adicionar à tela inicial para abrir como aplicativo.</p></div><div class="step"><h3>Faça backups</h3><p>Exporte seu backup JSON regularmente para manter uma cópia recuperável dos dados locais.</p></div></div></div></section>
+
+    <section class="section" id="recursos" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section-top">
+          <div>
+            <div class="eyebrow">Recursos</div>
+            <h2 id="features-title">Tudo no seu ritmo.</h2>
+          </div>
+          <p>Uma visão limpa e técnica para registrar o dia a dia e enxergar o mês com máxima clareza.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <span class="index">01 / LANÇAMENTOS</span>
+            <h3>Livro-caixa completo</h3>
+            <p>Registre entradas, despesas, situação de pagamento e categorize com facilidade.</p>
+          </article>
+          <article class="card">
+            <span class="index">02 / PLANEJAMENTO</span>
+            <h3>Cartões e recorrências</h3>
+            <p>Controle limites, faturas, vencimentos, despesas futuras e contas fixas mensais.</p>
+          </article>
+          <article class="card">
+            <span class="index">03 / ANÁLISE</span>
+            <h3>Gráficos e relatórios</h3>
+            <p>Compare meses, acompanhe orçamento, calendário, taxas de economia e estatísticas.</p>
+          </article>
+          <article class="card">
+            <span class="index">04 / PRIVACIDADE</span>
+            <h3>Totalmente local</h3>
+            <p>Seus dados ficam exclusivamente no aparelho (localStorage). Sem login ou nuvem obrigatória.</p>
+          </article>
+          <article class="card">
+            <span class="index">05 / ESTÉTICA</span>
+            <h3>6 temas futuristas</h3>
+            <p>Escolha entre estilos limpos do escuro absoluto ao claro de alto contraste.</p>
+          </article>
+          <article class="card">
+            <span class="index">06 / OCR</span>
+            <h3>Leitura inteligente</h3>
+            <p>Fotografe comprovantes ou envie imagens e PDFs para preenchimento automático.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="temas" aria-labelledby="themes-title">
+      <div class="wrap">
+        <div class="section-top">
+          <div>
+            <div class="eyebrow">Aparência</div>
+            <h2 id="themes-title">Seis temas por tokens.</h2>
+          </div>
+          <p>Mude o clima da interface instantaneamente com persistência automática no aparelho.</p>
+        </div>
+        <div class="themes-grid">
+          <div class="theme-showcase">
+            <div class="theme-showcase-bar" style="background:#050608;color:#c9ff4a;border:1px solid rgba(255,255,255,.12)"><span>Aa</span><span>Void · Lima</span></div>
+            <h4>Void · Lima</h4>
+            <p>Preto profundo e lima elétrica.</p>
+          </div>
+          <div class="theme-showcase">
+            <div class="theme-showcase-bar" style="background:#070911;color:#b9a7ff;border:1px solid rgba(255,255,255,.12)"><span>Aa</span><span>Midnight · Índigo</span></div>
+            <h4>Midnight · Índigo</h4>
+            <p>Azul noturno e lavanda suave.</p>
+          </div>
+          <div class="theme-showcase">
+            <div class="theme-showcase-bar" style="background:#04090b;color:#3df2d0;border:1px solid rgba(255,255,255,.12)"><span>Aa</span><span>Abyss · Ciano</span></div>
+            <h4>Abyss · Ciano</h4>
+            <p>Verde-água profundo e ciano.</p>
+          </div>
+          <div class="theme-showcase">
+            <div class="theme-showcase-bar" style="background:#09090a;color:#f4f4f2;border:1px solid rgba(255,255,255,.12)"><span>Aa</span><span>Graphite · Mono</span></div>
+            <h4>Graphite · Mono</h4>
+            <p>Cinza técnico e branco puro.</p>
+          </div>
+          <div class="theme-showcase">
+            <div class="theme-showcase-bar" style="background:#f4f5f7;color:#0c111b;border:1px solid rgba(12,18,32,.15)"><span>Aa</span><span>Paper · Azul</span></div>
+            <h4>Paper · Azul</h4>
+            <p>Branco limpo e azul elétrico.</p>
+          </div>
+          <div class="theme-showcase">
+            <div class="theme-showcase-bar" style="background:#f3f0e9;color:#17130c;border:1px solid rgba(46,36,20,.15)"><span>Aa</span><span>Bone · Âmbar</span></div>
+            <h4>Bone · Âmbar</h4>
+            <p>Marfim quente e âmbar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="como-usar" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-top">
+          <div>
+            <div class="eyebrow">Comece em minutos</div>
+            <h2 id="how-title">Pronto para uso offline.</h2>
+          </div>
+          <p>Abra no navegador ou adicione à tela inicial do seu celular.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <h3>Abra o aplicativo</h3>
+            <p>Acesse o app web hospedado em <code>stack-error404.github.io/controle-gastos</code>.</p>
+          </div>
+          <div class="step">
+            <h3>Instale como PWA</h3>
+            <p>No menu do navegador mobile ou desktop, selecione instalar aplicativo para acesso direto.</p>
+          </div>
+          <div class="step">
+            <h3>Exporte seus backups</h3>
+            <p>Gere cópias de segurança JSON periodicamente para garantir portabilidade total.</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer><div class="wrap foot"><span><strong>LIVRO CAIXA // ERROR404</strong> · Controle financeiro pessoal</span><span><a href="../index.html">Abrir aplicativo</a> · <a href="https://github.com/stack-Error404/controle-gastos">Código</a> · MIT</span></div></footer>
+  <footer>
+    <div class="wrap foot">
+      <span><strong>LIVRO CAIXA // v4.2.0</strong> · Controle financeiro pessoal</span>
+      <span><a href="../index.html">Abrir app</a> · <a href="https://github.com/stack-Error404/controle-gastos" target="_blank" rel="noreferrer">GitHub</a> · Licença MIT</span>
+    </div>
+  </footer>
 </body>
 </html>
