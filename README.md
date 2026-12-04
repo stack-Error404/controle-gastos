@@ -34,11 +34,14 @@ Aplicativo web/PWA de controle financeiro pessoal.
 Os dados ficam no `localStorage` do navegador de cada usuário. O GitHub hospeda apenas os arquivos do aplicativo. A sincronização com a nuvem é **opcional**: sem conta, o app continua 100% local e offline.
 
 ## Sincronização opcional (Supabase)
+
+A versão publicada em <https://stack-error404.github.io/controle-gastos/> já está pré-configurada com um projeto Supabase. Nesse caso, o usuário só precisa abrir **Ajustes → Nuvem** e criar a conta ou entrar. Os passos abaixo servem para quem for clonar o repositório e usar um projeto próprio.
+
 1. Crie um projeto gratuito em <https://supabase.com>.
 2. No **SQL Editor**, execute o conteúdo de `supabase/schema.sql`.
-3. Em **Authentication → Providers → Email**, desative o cadastro público depois de criar sua conta.
+3. Em **Authentication → Sign In / Providers → Email**, desative o cadastro público depois de criar sua conta.
 4. Em **Authentication → URL Configuration**, informe a URL publicada do app (GitHub Pages).
-5. Abra o app em **Ajustes → Nuvem**, informe a **URL do projeto** e a chave **anon public** (Project Settings → API) e crie sua conta.
+5. Preencha `js/cloud-config.js` com a **URL do projeto** e a chave **anon public** (Project Settings → API Keys → Legacy API Keys). Também é possível configurar direto em **Ajustes → Nuvem**.
 
 A chave `anon public` é pública por design. Nunca coloque a chave `service_role` no frontend. As regras de Row Level Security do arquivo `supabase/schema.sql` garantem que cada usuário acesse apenas o próprio estado.
 
