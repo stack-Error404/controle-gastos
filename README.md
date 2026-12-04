@@ -1,4 +1,4 @@
-# Livro Caixa — V4.2.0
+# Livro Caixa — V4.3.0
 
 Aplicativo web/PWA de controle financeiro pessoal.
 
@@ -27,10 +27,22 @@ Aplicativo web/PWA de controle financeiro pessoal.
 - lançamentos fixos com repetição mensal e cancelamento da recorrência;
 - leitura OCR de comprovantes e notas fiscais com preenchimento automático;
 - captura direta pela câmera ou envio de fotos/PDF da memória do aparelho (PNG, JPEG, PDF);
-- compatibilidade com os dados das versões anteriores.
+- compatibilidade com os dados das versões anteriores;
+- sincronização opcional entre celular e PC com conta por e-mail e senha (Supabase).
 
 ## Armazenamento
-Os dados ficam no `localStorage` do navegador de cada usuário. O GitHub hospeda apenas os arquivos do aplicativo.
+Os dados ficam no `localStorage` do navegador de cada usuário. O GitHub hospeda apenas os arquivos do aplicativo. A sincronização com a nuvem é **opcional**: sem conta, o app continua 100% local e offline.
+
+## Sincronização opcional (Supabase)
+1. Crie um projeto gratuito em <https://supabase.com>.
+2. No **SQL Editor**, execute o conteúdo de `supabase/schema.sql`.
+3. Em **Authentication → Providers → Email**, desative o cadastro público depois de criar sua conta.
+4. Em **Authentication → URL Configuration**, informe a URL publicada do app (GitHub Pages).
+5. Abra o app em **Ajustes → Nuvem**, informe a **URL do projeto** e a chave **anon public** (Project Settings → API) e crie sua conta.
+
+A chave `anon public` é pública por design. Nunca coloque a chave `service_role` no frontend. As regras de Row Level Security do arquivo `supabase/schema.sql` garantem que cada usuário acesse apenas o próprio estado.
+
+A sincronização é **local-first**: o aparelho salva tudo localmente primeiro, envia as alterações quando há conexão e usa versionamento otimista. Se dois aparelhos alterarem os dados antes de sincronizar, o app mostra um aviso para escolher qual versão manter — nenhuma alteração é descartada em silêncio.
 
 ## GitHub Pages
 Envie o conteúdo desta pasta para a raiz do repositório e mantenha o GitHub Pages publicado pela branch `main` em `/ (root)`. A página institucional fica em `/docs/`; o aplicativo fica na raiz.
@@ -39,7 +51,18 @@ Página institucional: <https://stack-error404.github.io/controle-gastos/docs/>
 Aplicativo: <https://stack-error404.github.io/controle-gastos/>
 
 ## Atualização
-O service worker usa um cache versionado (`livro-caixa-v4.2.0-r1`). Ao publicar uma atualização futura, incremente o sufixo `-rN` em `service-worker.js` e envie os arquivos para a branch `main`. Ao abrir o aplicativo, ele consulta automaticamente o service worker publicado; se houver uma versão nova, ativa o cache novo, remove o antigo e recarrega a tela. O app informa a verificação e confirma quando foi atualizado. O app continua funcionando offline com a última versão armazenada quando não houver conexão.
+O service worker usa um cache versionado (`livro-caixa-v4.3.0-r1`). Ao publicar uma atualização futura, incremente o sufixo `-rN` em `service-worker.js` e envie os arquivos para a branch `main`. Ao abrir o aplicativo, ele consulta automaticamente o service worker publicado; se houver uma versão nova, ativa o cache novo, remove o antigo e recarrega a tela. O app informa a verificação e confirma quando foi atualizado. O app continua funcionando offline com a última versão armazenada quando não houver conexão.
+
+## Novidades 4.3.0
+- **sincronização opcional entre aparelhos** com Supabase (Postgres + autenticação);
+- login por **e-mail e senha**, com criação de conta direto no app;
+- estratégia **local-first**: o app continua offline e sem conta;
+- envio automático das alterações, download de versões novas e versionamento otimista;
+- aviso de conflito quando dois aparelhos alteram os dados antes de sincronizar;
+- botões manuais para sincronizar, enviar este aparelho ou baixar da nuvem;
+- backup JSON, CSV, PDF, OCR e demais recursos locais preservados;
+- esquema do banco e políticas de segurança em `supabase/schema.sql`;
+- rodapé, página institucional e versão atualizados para `4.3.0`.
 
 ## Novidades 4.2.0
 - nova identidade visual minimalista e futurista, sem fundo de papel ou textura;

@@ -1,10 +1,13 @@
-const CACHE = "livro-caixa-v4.2.0-r1";
+const CACHE = "livro-caixa-v4.3.0-r1";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./css/style.css",
   "./js/app.js",
   "./js/ocr-module.js",
+  "./js/cloud-config.js",
+  "./js/cloud.js",
+  "./js/vendor/supabase.js",
   "./manifest.webmanifest",
   "./docs/index.html",
   "./assets/icon-180.png",

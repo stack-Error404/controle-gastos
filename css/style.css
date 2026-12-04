@@ -1321,6 +1321,35 @@ p{margin:0}
 }
 .status-dot.online{background:var(--green);box-shadow:0 0 0 4px var(--green-soft)}
 .status-dot.offline{background:var(--red);box-shadow:0 0 0 4px var(--red-soft)}
+.status-dot.busy{background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 14%,transparent);animation:pulseDot 1.6s ease-in-out infinite}
+@keyframes pulseDot{
+  0%,100%{opacity:1}
+  50%{opacity:.45}
+}
+.cloud-badge{
+  display:inline-block;
+  margin-left:6px;
+  padding:2px 7px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  font-family:var(--font-mono);
+  font-size:7.5px;
+  font-weight:500;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  vertical-align:middle;
+  color:var(--muted);
+  background:var(--surface-3);
+}
+.cloud-form{margin-top:12px}
+.cloud-form .form-field{margin-bottom:10px}
+.cloud-form-actions{display:flex;gap:8px;margin-top:4px}
+.cloud-form-actions .primary-paper-button,
+.cloud-form-actions .secondary-paper-button{flex:1}
+.cloud-conflict-actions{flex-wrap:wrap}
+.cloud-conflict-actions .secondary-paper-button,
+.cloud-conflict-actions .primary-paper-button{flex:1 1 auto}
+.cloud-section .micro-note{margin-top:8px}
 .about-section p{
   margin:8px 0 0;
   color:var(--muted);

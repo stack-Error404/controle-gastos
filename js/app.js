@@ -1,5 +1,5 @@
 
-const APP_VERSION = "4.2.0";
+const APP_VERSION = "4.3.0";
 
 const MONTHS = [
   "janeiro","fevereiro","março","abril","maio","junho",
@@ -1207,6 +1207,7 @@ function allRelevantStorage(){
     if(!key) continue;
     if(
       key.startsWith("lc:v3:") ||
+      key.startsWith("lc:v4:") ||
       key.startsWith("expenses:") ||
       key === "categories"
     ){
@@ -1278,6 +1279,7 @@ function importBackupFile(file){
         typeof value === "string" &&
         (
           key.startsWith("lc:v3:") ||
+          key.startsWith("lc:v4:") ||
           key.startsWith("expenses:") ||
           key === "categories"
         )

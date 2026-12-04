@@ -170,7 +170,7 @@
           </button>
         </div>
 
-        <div class="paper-footer-note">Livro Caixa · Versão 4.2.0</div>
+        <div class="paper-footer-note">Livro Caixa · Versão 4.3.0</div>
 
       </section>
 
@@ -518,11 +518,89 @@
 
         </section>
 
+        <section class="settings-section cloud-section">
+          <div class="section-title-row">
+            <div>
+              <span class="eyebrow">Sincronização opcional</span>
+              <h3>Nuvem <span class="cloud-badge" id="cloudBadge">opcional</span></h3>
+            </div>
+          </div>
+
+          <p class="micro-note">O app continua funcionando offline neste aparelho. Entre na nuvem para abrir o mesmo livro no celular e no PC.</p>
+
+          <div id="cloudUnconfigured" hidden>
+            <p class="micro-note">Conecte um projeto Supabase para ativar a sincronização. A chave <b>anon public</b> é pública e pode ficar no app; nunca use a chave <b>service_role</b>.</p>
+            <form id="cloudConfigForm" class="cloud-form" autocomplete="off">
+              <label class="form-field">
+                <span>URL do projeto</span>
+                <input id="cloudConfigUrl" type="url" placeholder="https://seuprojeto.supabase.co" required>
+              </label>
+              <label class="form-field">
+                <span>Chave anon public</span>
+                <input id="cloudConfigKey" type="text" placeholder="eyJhbGciOi..." spellcheck="false" required>
+              </label>
+              <button type="submit" class="secondary-paper-button">Salvar configuração</button>
+            </form>
+            <p class="micro-note" id="cloudConfigMessage" hidden></p>
+          </div>
+
+          <div id="cloudAuthPanel" hidden>
+            <form id="cloudAuthForm" class="cloud-form">
+              <label class="form-field">
+                <span>E-mail</span>
+                <input id="cloudEmail" type="email" autocomplete="email" placeholder="voce@exemplo.com" required>
+              </label>
+              <label class="form-field">
+                <span>Senha</span>
+                <input id="cloudPassword" type="password" autocomplete="current-password" placeholder="Mínimo de 6 caracteres" required>
+              </label>
+              <div class="cloud-form-actions">
+                <button type="submit" class="primary-paper-button compact">Entrar</button>
+                <button type="button" class="secondary-paper-button compact" id="cloudSignUpBtn">Criar conta</button>
+              </div>
+              <p class="micro-note" id="cloudAuthMessage" hidden></p>
+            </form>
+          </div>
+
+          <div id="cloudAccountPanel" hidden>
+            <div class="app-status-card">
+              <div>
+                <span>Conta conectada</span>
+                <strong id="cloudUserEmail">—</strong>
+              </div>
+              <i id="cloudStatusDot" class="status-dot"></i>
+            </div>
+            <p class="micro-note" id="cloudSyncNote">Conectado.</p>
+
+            <div class="settings-actions-grid">
+              <button type="button" class="tool-button" id="cloudSyncBtn">
+                <b>⟳</b>
+                <span>Sincronizar agora<small>Enviar e baixar alterações</small></span>
+              </button>
+
+              <button type="button" class="tool-button" id="cloudForcePushBtn">
+                <b>↑</b>
+                <span>Enviar este aparelho<small>Substitui a versão da nuvem</small></span>
+              </button>
+
+              <button type="button" class="tool-button" id="cloudForcePullBtn">
+                <b>↓</b>
+                <span>Baixar da nuvem<small>Substitui os dados deste aparelho</small></span>
+              </button>
+
+              <button type="button" class="tool-button" id="cloudSignOutBtn">
+                <b>⏻</b>
+                <span>Sair da nuvem<small>Mantém os dados locais</small></span>
+              </button>
+            </div>
+          </div>
+        </section>
+
         <section class="settings-section about-section">
           <span class="eyebrow">Sobre</span>
-          <h3>Livro Caixa · Versão 4.2.0</h3>
+          <h3>Livro Caixa · Versão 4.3.0</h3>
 
-          <p>Controle financeiro pessoal com armazenamento local, funcionamento offline e sem necessidade de conta.</p>
+          <p>Controle financeiro pessoal com armazenamento local, funcionamento offline e sincronização opcional entre aparelhos.</p>
         </section>
       </section>
     </main>
@@ -841,12 +919,33 @@
     </section>
   </div>
 
+  <!-- MODAL CONFLITO DE SINCRONIZAÇÃO -->
+  <div class="modal-backdrop" id="cloudConflictModal" hidden>
+    <section class="paper-modal" role="dialog" aria-modal="true" aria-labelledby="cloudConflictTitle">
+      <div class="modal-heading">
+        <span class="eyebrow">Sincronização</span>
+        <h2 id="cloudConflictTitle">Alterações em dois aparelhos</h2>
+      </div>
+
+      <p class="micro-note" id="cloudConflictText">Escolha qual versão deve prevalecer. A outra será substituída.</p>
+
+      <div class="modal-actions cloud-conflict-actions">
+        <button type="button" class="secondary-paper-button compact" id="cloudCancelConflict">Cancelar</button>
+        <button type="button" class="secondary-paper-button compact" id="cloudKeepRemote">Usar a nuvem</button>
+        <button type="button" class="primary-paper-button compact" id="cloudKeepLocal">Manter este aparelho</button>
+      </div>
+    </section>
+  </div>
+
   <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script src="js/app.js"></script>
 <script src="js/ocr-module.js"></script>
+<script src="js/vendor/supabase.js"></script>
+<script src="js/cloud-config.js"></script>
+<script src="js/cloud.js"></script>
 
 
 </body>
